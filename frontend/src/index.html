@@ -5,11 +5,9 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Golden20Utility</title>
     <link href="/main.css" rel="stylesheet"/>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
         html, body {
-            background-color: rgba(0, 0, 0, 0) !important;
-            background: rgba(0, 0, 0, 0) !important;
+            background: transparent !important;
             margin: 0;
             padding: 0;
             width: 100%;
@@ -17,21 +15,22 @@
             overflow: hidden;
         }
         #islandContainer {
-            background-color: rgba(0, 0, 0, 0) !important;
+            background: transparent !important;
             width: 100%;
             height: 100%;
             box-sizing: border-box;
-            padding: 6px 8px;
+            padding: 0;
         }
     </style>
 </head>
 <body>
 <div class="island-container" id="islandContainer">
     <div class="island" id="island">
+
         <!-- IDLE STATE -->
         <div class="state-panel active" id="panelIdle">
             <div class="left-section">
-                <span class="material-symbols-rounded" style="color: #10b981; font-size: 18px; margin-right: 4px; vertical-align: middle;">visibility</span>
+                <span class="material-symbols-rounded idle-icon">visibility</span>
                 <span class="title">Golden 20</span>
             </div>
             <div class="controls">
@@ -43,7 +42,7 @@
         <!-- FOCUS STATE -->
         <div class="state-panel" id="panelFocus">
             <div class="left-section">
-                <span class="status-dot focus-dot"></span>
+                <span class="status-dot focus-dot" id="focusDot"></span>
                 <span class="status-text">Focus</span>
             </div>
             <span class="timer-display" id="focusTimer">20:00</span>
@@ -54,38 +53,35 @@
         </div>
 
         <!-- BREAK PROMPT STATE -->
-        <div class="state-panel" id="panelBreakPrompt">
+        <div class="state-panel panel-stacked" id="panelBreakPrompt">
             <span class="prompt-title">Get a rest!</span>
-            <button class="action-btn rest-btn" id="btnRest">
-                <span class="material-symbols-rounded" style="font-size: 15px;">spa</span>Rest Now
+            <button class="action-btn rest-btn pill-btn" id="btnRest">
+                <span class="material-symbols-rounded btn-icon-sm">spa</span>Rest Now
             </button>
         </div>
 
         <!-- RESTING STATE -->
-        <div class="state-panel" id="panelResting">
-            <!-- Gemini Corner Glows -->
-            <div class="corner-glow glow-tl"></div>
-            <div class="corner-glow glow-tr"></div>
-            <div class="corner-glow glow-bl"></div>
-            <div class="corner-glow glow-br"></div>
+        <div class="state-panel panel-stacked" id="panelResting">
+            <!-- Ambient glow -->
+            <div class="ambient-bloom"></div>
 
-            <div class="left-section" style="justify-content: center; gap: 6px; --wails-draggable: drag; z-index: 10;">
+            <div class="left-section centered">
                 <span class="status-dot rest-dot"></span>
-                <span class="status-text" style="color: #4ade80; font-weight: 600;">Resting</span>
+                <span class="status-text resting-label">Resting</span>
             </div>
-            <span class="timer-display" id="restTimer" style="font-size: 32px; text-align: center; width: 100%; font-weight: 700; --wails-draggable: drag; z-index: 10;">00:20</span>
-            <div class="resting-controls" style="margin-top: -2px; --wails-draggable: no-drag; z-index: 10;">
-                <button class="action-btn skip-btn" id="btnRestSkip" title="Skip" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: #94a3b8; display: flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 6px; font-size: 11px; transition: all 0.2s ease; cursor: pointer; --wails-draggable: no-drag;">
-                    <span class="material-symbols-rounded" style="font-size: 14px;">skip_next</span>Skip
+            <span class="timer-display resting-timer" id="restTimer">00:20</span>
+            <div class="resting-controls">
+                <button class="skip-btn" id="btnRestSkip" title="Skip">
+                    <span class="material-symbols-rounded btn-icon-sm">skip_next</span>Skip
                 </button>
             </div>
         </div>
 
         <!-- CONTINUE PROMPT STATE -->
-        <div class="state-panel" id="panelContinuePrompt">
+        <div class="state-panel panel-stacked" id="panelContinuePrompt">
             <span class="prompt-title">Return to focus?</span>
-            <button class="action-btn continue-btn" id="btnContinue">
-                <span class="material-symbols-rounded" style="font-size: 15px;">bolt</span>Continue
+            <button class="action-btn continue-btn pill-btn" id="btnContinue">
+                <span class="material-symbols-rounded btn-icon-sm">bolt</span>Continue
             </button>
         </div>
 
@@ -110,9 +106,9 @@
                 </div>
                 <div class="setting-row">
                     <span class="setting-label">Opacity Window</span>
-                    <div style="display: flex; align-items: center; gap: 8px; width: 130px; --wails-draggable: no-drag;">
-                        <input type="range" id="optOpacity" min="30" max="100" step="5" style="width: 85px; accent-color: #10b981; --wails-draggable: no-drag; cursor: pointer;"/>
-                        <span id="opacityVal" style="font-size: 11px; color: #a0a0a0; min-width: 30px; text-align: right;">100%</span>
+                    <div class="opacity-control">
+                        <input type="range" id="optOpacity" min="30" max="100" step="5"/>
+                        <span id="opacityVal" class="opacity-value">100%</span>
                     </div>
                 </div>
                 <div class="setting-row">
@@ -124,6 +120,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 </div>
 

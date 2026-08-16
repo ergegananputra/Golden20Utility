@@ -1,80 +1,96 @@
 # Golden20Utility - Dynamic Island 20-20-20 Eye Care Utility
 
-Golden20Utility adalah aplikasi desktop Windows yang bertindak seperti **Dynamic Island** (kapsul mengambang di atas layar) untuk memfasilitasi aturan kesehatan mata **20-20-20** (Fokus 20 menit, Istirahat 20 detik dengan menatap objek berjarak 20 kaki/6 meter).
+Golden20Utility is a Windows desktop application that acts like a **Dynamic Island** (a floating capsule at the top of the screen) to facilitate the **20-20-20** eye care rule (20 minutes of focus, 20 seconds of rest while looking at an object 20 feet/6 meters away).
 
-Berbeda dengan timer otomatis biasa, aplikasi ini menerapkan **Sistem Relay Manual** di mana pengguna menekan tombol transisi (Start ➔ Rest ➔ Continue) secara sadar agar tidak membingungkan fase aktivitas mata mereka.
-
----
-
-## 🚀 Fitur Utama
-
-- **Desain Floating Notch**: Kapsul hitam minimalis mengambang di bagian atas desktop yang transparan penuh (frameless & always-on-top).
-- **Relay System**:
-  - `IDLE`: Menunggu dimulai.
-  - `FOCUS`: Timer 20 menit (kapsul menyusut, layangkan mouse untuk melihat sisa waktu & tombol Pause/Reset).
-  - `BREAK_PROMPT`: Peringatan istirahat berbunyi, meminta pengguna menekan tombol **Rest**.
-  - `RESTING`: Timer mundur istirahat 20 detik dengan animasi ring/border hijau yang berputar.
-  - `CONTINUE_PROMPT`: Alarm istirahat selesai berbunyi, meminta pengguna menekan **Continue** untuk mulai fokus kembali.
-- **Nada Alarm Sintetis**: Menggunakan *Web Audio API* di frontend untuk menghasilkan suara chime (E5 ➔ A5 saat fokus selesai, dan nada ganda A5 ➔ A5 saat istirahat selesai) tanpa membutuhkan file audio eksternal.
-- **Menu Pengaturan (Settings)**:
-  - Mengubah posisi island secara instan (**Kiri**, **Tengah**, **Kanan** di bagian atas layar).
-  - Mute/Unmute suara alarm.
-  - **Test Mode**: Mengubah durasi Focus menjadi 10 detik dan Rest menjadi 5 detik untuk mempercepat pengujian alur program.
+Unlike typical automated timers, this app implements a **Manual Relay System** where users consciously press the transition buttons (Start ➔ Rest ➔ Continue) so they are fully aware of their current eye care phase.
 
 ---
 
-## 📁 Struktur Proyek
+## 🚀 Key Features
+
+- **Floating Notch Design**: A minimalist capsule floating at the top of the screen that is frameless, always-on-top, and utilizes Windows 11 native translucent Acrylic/Mica styling.
+- **Manual Relay System**:
+  - `IDLE`: Waiting to start.
+  - `FOCUS`: 20-minute timer (the capsule collapses; hover your mouse to expand it and reveal the countdown timer and Pause/Reset controls).
+  - `BREAK_PROMPT`: Plays a gentle chime and prompts the user to start their break.
+  - `RESTING`: 20-second countdown rest timer featuring a beautiful, slow-rotating green Gemini-style ambient glow.
+  - `CONTINUE_PROMPT`: Plays a chime prompting the user to continue back to the focus phase.
+- **Programmatic Melodies**: Generates clean chime arpeggios locally via the frontend *Web Audio API* (extended C Major 7th arpeggio when focus ends, and a warm descending Lydian/Suspended cascade when rest ends) without needing external audio files.
+- **Settings Menu**:
+  - Change the island's dock position instantly (**Top Left**, **Top Center**, **Top Right** of the screen).
+  - Toggle alert sound (Mute/Unmute).
+  - Window Opacity Slider: Easily adjust the window's opacity to blend seamlessly into your desktop.
+  - **Test Mode**: Shortens the Focus duration to 10 seconds and Rest duration to 10 seconds to make debugging and testing quick and easy.
+- **100% Offline Support**: Google Fonts Material Symbols are downloaded and bundled locally within the executable, ensuring instant rendering and full functionality without requiring an active internet connection.
+
+---
+
+## 📁 Project Structure
 
 ```text
-├── main.go             # Inisialisasi window Wails (Transparent, Frameless, StartHidden)
-├── app.go              # Logic Go: Load/Save settings (JSON), kalkulasi screen geometry & window repositioning
-├── wails.json          # Konfigurasi proyek Wails
-├── AGENTS.md           # Aturan & pedoman bagi AI coding agent untuk modifikasi kode
+├── main.go             # Wails window initialization (Acrylic backdrop, frameless, start hidden)
+├── app.go              # Go Application Logic: settings JSON loader, screen geometry calculations & window resizing/repositioning
+├── wails.json          # Wails project configuration
+├── AGENTS.md           # Guidelines for AI coding agents modifying this codebase
 ├── .memo/
-│   └── memo.md         # Daftar kebutuhan sistem & perkembangan TODO list pengerjaan
+│   └── memo.md         # System requirements and TODO list tracker
 └── frontend/
     └── src/
-        ├── index.html  # Layout HTML capsule & panel masing-masing state
-        ├── main.css    # Desain glassy, layout capsule, dan animasi rotating border
-        └── main.js     # State machine UI, sound generator, dan event trigger ke Go backend
+        ├── fonts/
+        │   └── MaterialSymbolsRounded.ttf  # Embedded offline icon font file
+        ├── index.html  # HTML layout for the capsule and its state panels
+        ├── main.css    # Styling tokens, Fluent glassmorphic layouts, and ambient glow animations
+        └── main.js     # UI state machine, Web Audio synth, and event triggers invoking the Go backend
 ```
 
 ---
 
-## 🛠️ Panduan Pengembangan (Live Development)
+## 🛠️ Development Guide (Live Development)
 
-### Prasyarat (Prerequisites)
-1. **Go SDK** (versi 1.25 atau lebih baru).
-2. **Wails v2 CLI** (terpasang di `go/bin`):
+### Prerequisites
+1. **Go SDK** (version 1.25 or newer).
+2. **Wails v2 CLI** (installed in `go/bin`):
    ```powershell
    go install github.com/wailsapp/wails/v2/cmd/wails@latest
    ```
-3. **Microsoft WebView2 Runtime** (biasanya bawaan di Windows 10/11).
+3. **Microsoft WebView2 Runtime** (pre-installed on Windows 10/11).
 
-### Cara Menjalankan Mode Dev (Hot Reload)
-Buka terminal di root direktori proyek, lalu jalankan:
+### How to Run Dev Mode (Hot Reload)
+Open a terminal in the project root directory and run:
 ```powershell
 wails dev
 ```
-Fitur ini akan mengaktifkan live-reloading pada frontend dan melakukan kompilasi otomatis pada Go backend ketika ada perubahan file.
+This runs the app in hot-reload mode; modifying frontend or Go files will instantly rebuild and refresh the app.
 
-### 💡 Catatan Penting untuk Developer
-1. **Transparansi Window & Resizing (Windows DWM)**:
-   Windows DWM membatasi area transparansi window (*layered window*) berdasarkan ukuran awal window saat pertama kali dibuat. Oleh karena itu, di `main.go`, ukuran window diinisialisasi sebesar **`320 x 320`** (bukan `180 x 40`) agar area perluasan window (saat menu settings terbuka atau saat hover) tetap memiliki background transparan penuh (tidak berubah menjadi kotak solid bersudut 90 derajat).
-2. **Elemen Draggable**:
-   Agar pengguna bisa menyeret island, gunakan CSS class dengan properti `--wails-draggable: drag;`. Pastikan elemen interaktif (tombol, input) di dalam kapsul menggunakan properti `--wails-draggable: no-drag;` agar tetap dapat diklik dengan normal.
-3. **Lokasi Settings**:
-   Preferensi pengguna disimpan dalam format JSON di `%APPDATA%/Golden20Utility/settings.json`.
+### 💡 Important Notes for Developers
+1. **Window Translucency & Resizing (Windows DWM)**:
+   Windows DWM defines the translucent window hits and bounds based on the initial window sizing. To prevent the WebView2 canvas from rendering solid fallback background boxes when resized, the window size in main.go starts at 400x400 hidden. Make sure to keep `WindowIsTranslucent: true` and set transparent styling in CSS.
+2. **Draggable Areas**:
+   To allow the user to drag the floating island, we use the custom CSS property `--wails-draggable: drag;`. Make sure all buttons, inputs, and interactive elements use `--wails-draggable: no-drag;` so they remain clickable.
+3. **Settings Storage Path**:
+   User settings and preferences are saved as JSON at `%APPDATA%/Golden20Utility/settings.json`.
 
 ---
 
-## 📦 Cara Kompilasi (Build Production)
+## 📦 Compilation (Production Build)
 
-Untuk mengompilasi aplikasi menjadi satu file biner tunggal `.exe` tanpa konsol/terminal di belakangnya:
+### 1. Build Standalone Binary
+To compile the application into a single standalone `.exe` binary without the terminal console in the background:
 
 ```powershell
 wails build
 ```
 
-Hasil kompilasi final yang siap didistribusikan akan berada di folder:
+The final compiled binary ready for distribution will be located at:
 👉 `build/bin/Golden20Utility.exe`
+
+### 2. Build Windows Installer (NSIS)
+If you have **NSIS** (Nullsoft Scriptable Install System) installed and added to your system's Environment Variables (Path), you can package the application into a professional Windows installer:
+
+```powershell
+wails build -nsis
+```
+
+The compiled installer will be located at:
+👉 `build/bin/Golden20Utility-installer.exe`
+

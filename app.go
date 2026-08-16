@@ -62,8 +62,8 @@ func (a *App) domReady(ctx context.Context) {
 	a.ctx = ctx
 	a.LoadSettings()
 
-	// Initial size for IDLE state (180x40)
-	a.ResizeAndPosition(180, 40)
+	// Initial size for IDLE state (240x40)
+	a.ResizeAndPosition(240, 40)
 
 	// Apply opacity from settings
 	a.applyOpacity(a.settings.Opacity)
