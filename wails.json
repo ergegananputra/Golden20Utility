@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Golden20Utility",
+  "outputfilename": "Golden20Utility",
+  "wailsjsdir": "./frontend",
+  "author": {
+    "name": "ergegananputra",
+    "email": "ergegananputra@gmail.com"
+  }
+}
