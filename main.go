@@ -22,7 +22,7 @@ func main() {
 
 	// Create application with options
 	err := wails.Run(&options.App{
-		Title:         "Golden20Utility",
+		Title:         "The Golden 20 Utility",
 		Width:         400,
 		Height:        400,
 		DisableResize: true,

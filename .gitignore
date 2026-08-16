@@ -1,5 +1,7 @@
 # Wails bin directory
-build
+!build/
+build/*
+!build/appicon.png
 # Wails Windows NSIS support files
 build/windows/installer/wails_tools.nsh
 build/windows/installer/tmp/
@@ -33,5 +35,7 @@ ehthumbs.db
 node_modules
 
 # Custom memo folder
-.memo
+!.memo/
+.memo/*
+!.memo/logo.af
 

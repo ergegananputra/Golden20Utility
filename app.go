@@ -32,8 +32,8 @@ const (
 type Settings struct {
 	Position      string `json:"position"`      // "top-left", "top-center", "top-right"
 	SoundEnabled  bool   `json:"soundEnabled"`  // true/false
-	FocusDuration int    `json:"focusDuration"`  // in seconds (default 1200 / 20 mins)
-	RestDuration  int    `json:"restDuration"`   // in seconds (default 20 / 20 secs)
+	FocusDuration int    `json:"focusDuration"` // in seconds (default 1200 / 20 mins)
+	RestDuration  int    `json:"restDuration"`  // in seconds (default 20 / 20 secs)
 	TestMode      bool   `json:"testMode"`      // true/false
 	Opacity       int    `json:"opacity"`       // percentage (default 85 / 85%)
 }
@@ -94,7 +94,7 @@ func (a *App) getSettingsPath() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	appDir := filepath.Join(configDir, "Golden20Utility")
+	appDir := filepath.Join(configDir, "The Golden 20 Utility")
 	if err := os.MkdirAll(appDir, 0755); err != nil {
 		return "", err
 	}
@@ -154,7 +154,7 @@ func (a *App) defaultSettings() Settings {
 		FocusDuration: 1200, // 20 minutes
 		RestDuration:  20,   // 20 seconds
 		TestMode:      false,
-		Opacity:       85,   // 85% opacity
+		Opacity:       85, // 85% opacity
 	}
 }
 
@@ -285,7 +285,7 @@ func (a *App) applyOpacity(percent int) {
 	// Convert percentage (10-100) to alpha (25-255)
 	alpha := byte(percent * 255 / 100)
 
-	title, _ := syscall.UTF16PtrFromString("Golden20Utility")
+	title, _ := syscall.UTF16PtrFromString("The Golden 20 Utility")
 	hwnd, _, _ := findWindowW.Call(0, uintptr(unsafe.Pointer(title)))
 	if hwnd == 0 {
 		return
@@ -294,7 +294,7 @@ func (a *App) applyOpacity(percent int) {
 	var gwlExStyle int32 = GWL_EXSTYLE
 	currStyle, _, _ := getWindowLongW.Call(hwnd, uintptr(gwlExStyle))
 	setWindowLongW.Call(hwnd, uintptr(gwlExStyle), currStyle|WS_EX_LAYERED)
-	
+
 	// Set Alpha opacity only (dwFlags = LWA_ALPHA = 2)
 	setLayeredWindowAttributes.Call(hwnd, 0, uintptr(alpha), LWA_ALPHA)
 }
